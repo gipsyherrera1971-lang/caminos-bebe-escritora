@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bebé Escritora — Portal de Ecosistemas & Caminos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0d17;
+            --card-bg: rgba(23, 27, 48, 0.7);
+            --card-border: rgba(99, 102, 241, 0.2);
+            --card-hover-border: rgba(168, 85, 247, 0.6);
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #ec4899;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --tag-bg: rgba(139, 92, 246, 0.15);
+            --tag-text: #c084fc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.12) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 760px;
+            width: 100%;
+        }
+
+        /* BANNER SUPERIOR */
+        .top-banner {
+            width: 100%;
+            height: 440px;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
+        }
+
+        .top-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .avatar-frame {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 1.2rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            padding: 3px;
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #1a1d36;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.5;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.35rem 0.8rem;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--card-hover-border);
+            box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.25);
+            background: rgba(30, 35, 62, 0.85);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.6rem;
+            border-radius: 12px;
+            line-height: 1;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            font-weight: 600;
+        }
+
+        .card-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        footer {
+            margin-top: 3.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+        }
+
+        @media (max-width: 480px) {
+            .top-banner {
+                height: 820px;
+                margin-bottom: 1.5rem;
+            }
+            .card {
+                padding: 1rem;
+                gap: 0.9rem;
+            }
+            .card-icon {
+                font-size: 1.4rem;
+                padding: 0.5rem;
+            }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- BANNER SUPERIOR -->
+        <div class="top-banner">
+            <img src="assets/bannerc.png" alt="Banner Bebé Escritora">
+        </div>
+
+        <!-- Encabezado Principal -->
+        <header>
+            <div class="avatar-frame">
+                <div class="avatar-img">📖</div>
+            </div>
+            <h3>Bebé Escritora — El corazón que sueña, aprende y crea mundos suaves.</h3>
+            <h5>Universo de ternura y estaciones orbitales donde niños y adultos pueden entrar sin prisa, sin ruido y sin fronteras.</h5>
+            <p class="subtitle">Bebé Escritora es también un ecosistema narrativo descentralizado: un conjunto de tokens culturales, portales digitales y literatura expandida que vive en IPFS. Su legado digital se ofrece en 14 idiomas para que cualquier niño, familia o escuela del planeta pueda acceder sin barreras económicas ni culturales. Que la ternura, el conocimiento y la imaginación digital sean un regalo universal es su promesa, sostenido por aportes simbólicos de quienes deseen apoyar el crecimiento del proyecto. Explora sus portales y caminos activos.</p>
+            <div class="badge">🌐 IPFS Hosting + CDN Powered</div>
+        </header>
+
+        <!-- Sección: Portales del Universo Bebé Escritora -->
+        <div class="section-title">Portales del Universo Bebé Escritora</div>
+        <div class="cards-grid">
+            <a href="https://bebeescritora.blog" target="_blank" class="card">
+                <div class="card-icon">🏠</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="card-title">Sitio Web Oficial</span>
+                        <span class="card-tag">Español</span>
+                    </div>
+                    <div class="card-desc">Emprende un viaje por las 7 Estaciones Orbitales de Bebé Escritora, un universo organizado por los colores del arcoíris: desde los primeros trazos y juegos pedagógicos, la memoria y el alma, hasta las ciencias universales, la programación, las criptomonedas y los grandes clásicos desde su mirada infantil. Sus puertas se iran develando de forma gradual, estación por estación, asegurando que cada ronda y contenido abra sus brazos en 14 idiomas de forma abierta y gratuita para los niños del mundo</div>
+                </div>
+            </a>
+
+            <a href="https://internacional.bebeescritora.blog" target="_blank" class="card">
+                <div class="card-icon">🌍</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="card-title">Portal Internacional</span>
+                        <span class="card-tag">14 Idiomas</span>
+                    </div>
+                    <div class="card-desc">Acceso global en 14 idiomas para que el universo pueda ser leído, escuchado y jugado desde cualquier rincón del planeta.</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Sección: Ecosistema Web3 & Colecciones -->
+        <div class="section-title">Web3 & Colecciones NFT</div>
+        <div class="cards-grid">
+            <a href="https://opensea.io/collection/bebe-escritora-cultural?sortBy=created_date" target="_blank" class="card">
+                <div class="card-icon">🌊</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="card-title">OpenSea — La Experiencia Viva y Completa</span>
+                        <span class="card-tag">Museo Central Polygon ERC-1155 & Galería Narrativa</span>
+                    </div>
+                    <div class="card-desc">Adéntrate en la experiencia transmedia completa de Bebé Escritora. Explora la secuencia lineal de las Puertas del Universo, escucha melodías y contempla la historia en su orden original a través de OpenSea.</div>
+                </div>
+            </a>
+
+            <a href="https://rarible.com/polygon/collections/0x72d679d69c98612a417c7b11f6f602261aad5b02?filters=%257B%2522traits%2522%253A%255B%257B%2522key%2522%253A%2522Tipo%2520de%2520Elemento%2522%252C%2522values%2522%253A%255B%2522Puerta%2522%255D%257D%255D%257D" target="_blank" class="card">
+                <div class="card-icon">🔑</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="card-title">Rarible — Puertas del Universo</span>
+                        <span class="card-tag">Polygon (ERC-1155 •Gema Visual y Símbolo)</span>
+                    </div>
+                    <div class="card-desc">Llaves simbólicas y portales de entrada. Las puertas y componentes narrativos que abren caminos dentro del universo Bebé Escritora. Adquiere las piezas visuales maestras que custodian los umbrales de nuestro ecosistema.</div>
+                </div>
+            </a>
+           <a href="https://rarible.com/polygon/collections/0x72d679d69c98612a417c7b11f6f602261aad5b02?filters=%257B%2522traits%2522%253A%255B%257B%2522key%2522%253A%2522Tipo%2520de%2520Elemento%2522%252C%2522values%2522%253A%255B%2522Estrella%2522%255D%257D%252C%257B%2522key%2522%253A%2522Constelaci%25C3%25B3n%2522%252C%2522values%2522%253A%255B%2522Muchos%2520ritmos%2522%255D%257D%255D%257D" target="_blank" class="card">
+                <div class="card-icon">🏛️</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="card-title">Rarible — Identidad y Ritmos (A Hacer Ejercicios Bebé)</span>
+                        <span class="card-tag">Polygon (ERC-1155 •Ritmos, Trajes y Tradición)</span>
+                    </div>
+                    <div class="card-desc">Un homenaje a la diversidad cultural de los pueblos. Descubre a Bebé Escritora luciendo la indumentaria tradicional y la energía folclórica de cada ritmo.</div>
+                </div>
+            </a>
+	   <a href="https://rarible.com/polygon/collections/0x72d679d69c98612a417c7b11f6f602261aad5b02?filters=%257B%2522traits%2522%253A%255B%257B%2522key%2522%253A%2522Constelaci%25C3%25B3n%2522%252C%2522values%2522%253A%255B%2522%2520Escuela%2520Po%25C3%25A9tica%2520de%2520Comprensi%25C3%25B3n%2520Profunda%2522%255D%257D%255D%257D" target="_blank" class="card" rel="noopener noreferrer">
+                <div class="card-icon">🌟</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="card-title">Rarible — Estrellas de Portada (Miniseries del Saber)</span>
+                        <span class="card-tag">Polygon (ERC-1155 • Colección Emblemática de la Escuela)</span>
+                    </div>
+                    <div class="card-desc">Contempla las estrellas y portadas emblemáticas de las Miniseries del Saber de Bebé Escritora. Estas piezas simbólicas anuncian la apertura de la Estación Orbital Verde del Conocimiento en la web, donde temas complejos como las criptomonedas, la programación en Python, la ofimática, la edición de video, el trabajo en la nube o los componentes internos de una PC se vuelven sencillos y fascinantes. Bebé Escritora los transforma asociándolos con lo que lleva en su mochilita y lo que vive en la escuela, regalando rondas y canciones de acceso abierto y gratuito para todos los niños del mundo.</div>
+                </div>
+            </a>
+
+            <a href="https://rarible.com/polygon/collections/0x72d679d69c98612a417c7b11f6f602261aad5b02?filters=%257B%2522traits%2522%253A%255B%257B%2522key%2522%253A%2522Tipo%2520de%2520Elemento%2522%252C%2522values%2522%253A%255B%2522Estrella%2522%255D%257D%252C%257B%2522key%2522%253A%2522Constelaci%25C3%25B3n%2522%252C%2522values%2522%253A%255B%2522Ejercicios%2520con%2520los%2520cl%25C3%25A1sicos%2522%252C%2522%2520Versiones%2520de%2520cl%25C3%25A1sicos%2520%2522%252C%2522%2520Ejercicios%2520con%2520los%2520cl%25C3%25A1sicos%2520%2522%255D%257D%255D%257D" target="_blank" class="card">
+                <div class="card-icon">📖</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="card-title">Rarible — Los Clásicos de Bebé Escritora</span>
+                        <span class="card-tag">Polygon (ERC-1155 •Colección de Obras Clásicas)</span>
+                    </div>
+                    <div class="card-desc">La literatura inmortal reimaginada. Una selección de joyas ilustradas que rinden tributo al patrimonio cultural universal.</div>
+                </div>
+            </a>
+
+            <a href="https://rarible.com/polygon/collections/0x72d679d69c98612a417c7b11f6f602261aad5b02?filters=%257B%2522traits%2522%253A%255B%257B%2522key%2522%253A%2522Funci%25C3%25B3n%2520narrativa%2522%252C%2522values%2522%253A%255B%2522Frase%2520gu%25C3%25ADa%2520que%2520ilumina%2520el%2520proceder%2520en%2520cada%2520espacio%252C%2520recordando%2520que%2520la%2520sabidur%25C3%25ADa%2520y%2520la%2520alegr%25C3%25ADa%2520infantil%2520sostienen%2520el%2520universo.%2522%255D%257D%255D%257D" target="_blank" class="card"> <div class="card-icon">✨</div>
+                <div class="card-content">
+                   <div class="card-header">
+                      <span class="card-title">Rarible — Luceros Frases de Bebé Escritora</span>
+                      <span class="card-tag">Polygon (ERC-1155 • Colección de Luceros Frases)</span>
+                   </div>
+                   <div class="card-desc">
+                      <p>Todo lo que verás y leerás en nuestro Universo de Bebé Escritora ha sido creado con amor para llegar a cada lugarcito de la Tierra, de manera 100% gratuita y en 14 idiomas, porque la literatura, los valores y la imaginación no conocen fronteras.</p>
+                      <p>¿Sabías que en cada Estación Orbital de nuestro Universo hay Luceros que brillan con mensajes de amor y sabiduría y guían nuestro actuar en cada rinconcito estelar?</p>
+                      <p>Para que este viaje siga expandiéndose y llegando a más corazones, he convertido mis Luceros Frases en piezas digitales coleccionables.</p>
+                      <p><strong>Los primeros 1,000 coleccionistas podrán obtener un Lucero por solo 2 MATIC.</strong> Cada contribución nos permite seguir creando juegos, libros y mapas estelares para un mundo sin fronteras.</p>
+                   </div>
+                </div>
+             </a>
+
+            <a href="https://opensea.io/collection/bebe-escritora?sortBy=created_date" target="_blank" class="card">
+                <div class="card-icon">🟡</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="card-title">OpenSea — Monedas de Valores de Bebé Escritora</span>
+                        <span class="card-tag">Polygon (ERC-721 • Historia & Colección Completa)</span>
+                    </div>
+
+                    <blockquote class="poema-valores">
+                        <p>«A veces sueño con los monederos de los seres humanos… Sueño que están llenos, pero no de dinero, sino de <strong>monedas de valores</strong>. Por eso hoy vengo con mis monedas de valores Bebé Escritora. Si quieres, puedes guardarlas en tu billetera interior, esa que no se ve pero que siempre te acompaña. Porque cuando los valores viajan contigo, el mundo se vuelve un poquito más amable...»</p>
+                    </blockquote>
+
+                    <div class="card-desc">Esta colección es una historia viva concebida como un regalo de valores para el planeta. 
+        Al entrar, el <strong>NFT #1 te dará la bienvenida con su video introductorio</strong>, marcando el inicio de la travesía. A medida que avanza la secuencia, cada categoría de valores abre su paso con una pieza introductoria propia, culminando la experiencia con un video donde Bebé Escritora se despide con amor.</div>
+                </div>
+            </a>
+
+
+<a href="boletines.html" class="card">
+    <div class="card-icon">📜</div>
+    <div class="card-content">
+        <div class="card-header">
+            <span class="card-title">Boletines de Bebé Escritora — Carta Semanal y Bitácora del Alma</span>
+            <span class="card-tag">Archivo Propio • Lectura Abierta por Semanas</span>
+        </div>
+        <div class="card-desc">Recorre las cartas semanales de Bebé Escritora desde la Semana 1: bloques de ternura y verdades del alma donde, cada cuatro semanas, se revela el trabajo invisible del proyecto y las nuevas estaciones orbitales.</div>
+    </div>
+</a>
+
+            <!-- Enlace a Sigle.io — Crónicas del Universo y Transparencia Ética -->
+                <a href="sigle.html" target="_blank" class="card">   
+                     <div class="card-icon">🏛️</div>
+                <div class="card-content">
+                    <div class="card-header">
+                       <span class="card-title">Sigle — Crónicas del Universo y Compromiso Ético</span>
+                       <span class="card-tag">Todavia no habilitado. Próximamente Archivo Descentralizado • Crónica Mensual • IPFS & Bitcoin</span>
+                    </div>
+                    <div class="card-desc">El archivo mensual de Bebé Escritora. Cada cuatro semanas publicaremos un resumen consolidado de la evolución del ecosistema, nuevos portales y traducciones en 14 idiomas. Sostenido bajo la promesa de acceso universal gratuito, transparencia ética y mecenazgo voluntario para el mundo.</div>
+                </div>
+            </a>
+            <!-- Enlace a Lens Protocol — El Pulso Diario y Conversación Social -->
+            <a href="https://hey.xyz/u/bebeescritora" target="_blank" class="card">
+               <div class="card-icon">📸</div>
+               <div class="card-content">
+                   <div class="card-header">
+                      <span class="card-title">Lens Protocol — El Pulso Diario y Conversación Social</span>
+                      <span class="card-tag">Red Social Descentralizada • Gotas Poéticas • Polygon</span>
+                   </div>
+                   <div class="card-desc">Sigue a Bebé Escritora en Lens Protocol: El espacio de interacción directa del Universo Bebé Escritora. Micro-publicaciones cotidianas, avances poéticos de nuevas estaciones, novedades sobre las colecciones en OpenSea y Zora, y coleccionables culturales compartidos con la comunidad.</div>
+               </div>
+            </a>
+
+            </a>
+            <!-- Próxima apertura — Estación de Ferias y Exposiciones -->
+               <a href="ferias.html" target="_blank" class="card">     <div class="card-icon">🎪</div>
+               <div class="card-content">
+                   <div class="card-header">
+                      <span class="card-title">Próxima apertura — Estación de Ferias y Exposiciones</span>
+                      <span class="card-tag">Acceso Anticipado</span>
+                   </div>
+                   <div class="card-desc">Bebé Escritora y su participación en ferias:  Bebé paulatinamente trabajará en  el dossier institucional, la nota de prensa, las fichas de exposición y otros materiales destinados a eventos educativos, culturales y tecnológicos y las irá colocando en este sitio de forma anticipada según vayan siendo elaborados.</div>
+               </div>
+            </a>
+        </div>
+
+        <!-- Sección: Comunidad, Audio & Redes -->
+        <div class="section-title">Multimedia & Redes</div>
+        <div class="cards-grid">
+            <a href="https://t.me/BebeEscritora" target="_blank" class="card">
+                <div class="card-icon">✍️</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="card-title">BB Escritora 🌷 | Canciones multilingües con alma de libro</span>
+                        <span class="card-tag">Entrar al Canal de Telegram</span>
+                    </div>
+                    <div class="card-desc">«Un jardín musical donde cada canción viajará en cinco lenguas y soñará en esperanto. 
+    No venderemos nada… solo sembraremos estrellas que dirán “te quiero”.»</div>
+                </div>
+            </a>
+
+            <a href="https://suno.com/playlist/d4fd0c41-acbe-47bb-bd20-d13bd64366e0" target="_blank" class="card">
+                <div class="card-icon">🎵</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="card-title">Muestra Musical Multilingüe y Multicolor — Balbuceos y Canciones de Bebé Escritora</span>
+                        <span class="card-tag">Playlist Oficial • Muestra Gratuita • Suno AI</span>
+                    </div>
+                    <div class="card-desc">Un recorrido sonoro por el universo de Bebé Escritora. Escucha una selección de nuestras canciones y melodías dedicadas a las aventuras de Conejo Lector, la pintura universal y las ciencias. Un jardín donde cada melodía viaja en cinco idiomas, sueña en esperanto y regala estrellas al mundo.</div>
+                </div>
+            </a>
+
+
+          
+            <!-- Canal de YouTube — Canal Oficial: Bebé Escritora -->
+            <a href="https://www.youtube.com/@bebeescritora" target="_blank" rel="noopener noreferrer" class="card">
+                <div class="card-icon">👶</div>
+                <div class="card-content">
+                    <div class="card-header">
+                      <span class="card-title">Bebé Escritora — Canal Audiovisual Oficial</span>
+                      <span class="card-tag">Canal Oficial • Cuentos de conejo lector, Danza, Arte & Canciones en Vivo</span>
+                    </div>
+                    <div class="card-desc">Próximamente, desde el Canal de YouTube la inspiración de Bebé Escritora, mostrará la nueva etapa del proyecto hecha realidad. Acompaña a nuestra pequeña protagonista en su desarrollo artístico, con videos asociados a la presentación viva de las Estaciones Orbitales. Suscríbete para vivir con nosotros cada nuevo estreno.</div>
+                </div>
+             </a>
+	
+
+
+
+             <!-- Sección: Equipo Familiar de Realización -->
+<section class="team-section" style="margin-top: 40px;">
+    <h2 style="text-align: center; color: #2c3e50; margin-bottom: 20px;">🏛️ Equipo Familiar de Realización</h2>
+    <p style="text-align: center; color: #7f8c8d; margin-bottom: 30px;">Cuatro generaciones unidas por la educación, la literatura, la tecnología y el arte.</p>
+
+    <div class="card-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+        
+        <!-- Bisabuela -->
+        <div class="card" style="cursor: default;">
+            <div class="card-icon">👵🌼</div>
+            <div class="card-content">
+                <div class="card-header">
+                    <span class="card-title">Catalina</span>
+                    <span class="card-tag">Bisabuela de Bebé • Idea Inicial & Redacción</span>
+                </div>
+                <div class="card-desc">Portadora de la idea inicial del proyecto. Profesora jubilada de vasta experiencia y exdirectora de planteles educacionales. Especialista en psicología infantil, marketing presencial, compositora y redactora de cuentos infantiles.</div>
+            </div>
+        </div>
+
+        <!-- Bebé -->
+        <div class="card" style="cursor: default;">
+            <div class="card-icon">🌷✨</div>
+            <div class="card-content">
+                <div class="card-header">
+                    <span class="card-title">La bebita</span>
+                    <span class="card-tag">Bebé Inspiradora • Protagonista</span>
+                </div>
+                <div class="card-desc">Alma e inspiración del proyecto. Nacida en marzo del 2021. Hoy con 5 añitos es Co-creadora, redactora de historias infantiles y próximamente proprotagonista viva de nuestro universo audiovisual en YouTube.</div>
+            </div>
+        </div>
+
+        <!-- Abuela ( Gipsy) -->
+        <div class="card" style="cursor: default;">
+            <div class="card-icon">💻📜</div>
+            <div class="card-content">
+                <div class="card-header">
+                    <span class="card-title">Gipsita</span>
+                    <span class="card-tag">Abuela de Bebé •  Web3 & Arquitectura</span>
+                </div>
+                <div class="card-desc">Ingeniera en Sistemas. Diseño, redacción libros infantiles, marketing digital y traducción. Inteligencia artificial y Tecnología blockchain</div>
+            </div>
+        </div>
+
+        <!-- Mamá -->
+        <div class="card" style="cursor: default;">
+            <div class="card-icon">⚙️🌐</div>
+            <div class="card-content">
+                <div class="card-header">
+                    <span class="card-title">Yoi</span>
+                    <span class="card-tag">Mamá de Bebé • Ingeniería & Web3</span>
+                </div>
+                <div class="card-desc">Ingeniera Industrial. Especializada en diseño web, programación, análisis y diseño de sistemas, inteligencia artificial y tecnología blockchain. Encargada de realización, marketing y traducción.</div>
+            </div>
+        </div>
+
+        <!-- Tío -->
+        <div class="card" style="cursor: default;">
+            <div class="card-icon">🛠️🔗</div>
+            <div class="card-content">
+                <div class="card-header">
+                    <span class="card-title">Yos</span>
+                    <span class="card-tag">Tío de Bebé • Ingeniería & Desarrollo</span>
+                </div>
+                <div class="card-desc">Ingeniero Mecánico. Especializado en diseño web, programación, análisis y diseño de sistemas, inteligencia artificial y ecosistemas blockchain. Desarrollo, marketing digital y traducción.</div>
+            </div>
+        </div>
+
+    </div>
+
+
+        
+
+<!-- Sección: Contacto & Correspondencia -->
+<div class="section-title">💌 Contacto & Correspondencia</div>
+
+<div class="cards-grid">
+    <div class="card">
+
+        <div class="card-icon">💌</div>
+
+        <div class="card-content">
+            <div class="card-header">
+                <span class="card-title">
+                    BB Escritora 🌷 | Cartas con alma de libro
+                </span>
+
+                <span class="card-tag">
+                    Nuestra dirección de contacto
+                </span>
+            </div>
+
+            <div class="card-desc">
+                «Cada mensaje puede ser una pequeña semilla
+                de amistad, una palabra luminosa o una canción
+                que todavía espera nacer.
+
+                Si deseas saludar a BB Escritora, compartir
+                una idea o acompañar este jardín de canciones
+                multilingües, puedes escribirnos a nuestra
+                dirección de correo electrónico.
+
+                <p>
+                    💌 <strong>Correo electrónico:</strong><br>
+                    <span style="color:#b45b86;">
+                        bebeescritora@proton.me
+                    </span>
+                </p>
+
+                Gracias por acercarte a este rincón donde
+                los idiomas se abrazan y la música florece.
+
+                Con cariño, gratitud y un puñado de estrellas,
+
+                BB Escritora 🌷»
+            </div>
+        </div>
+    </div>
+</div>
+
+
+         
+
+</section>
+
+
+
+
+
+
+
+
+        </div>
+
+        <!-- Pie de página -->
+        <footer>
+            <p>Alojado en IPFS a través de <strong>Filebase</strong> con aceleración CDN mundial.</p>
+            <p style="margin-top: 0.4rem; font-size: 0.78rem;">© Bebé Escritora — Todos los caminos integrados</p>
+        </footer>
+    </div>
+
+</body>
+</html>

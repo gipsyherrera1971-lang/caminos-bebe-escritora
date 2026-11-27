@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canal Sigle & Resúmenes — Bebé Escritora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0d17;
+            --card-bg: rgba(23, 27, 48, 0.7);
+            --card-border: rgba(99, 102, 241, 0.2);
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #ec4899;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.12) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 760px;
+            width: 100%;
+        }
+
+        /* BANNER SUPERIOR DE IMAGEN */
+        .top-banner {
+            width: 100%;
+            height: 520px;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.3);
+            background: rgba(139, 92, 246, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .top-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            padding: 0.35rem 1rem;
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #c084fc;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .quote-box {
+            font-style: italic;
+            color: #e2e8f0;
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1rem 1.25rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #ffffff;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .vision-quote {
+            text-align: center;
+            font-size: 1.05rem;
+            color: #f3f4f6;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed var(--card-border);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+        }
+
+        .back-container {
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 0.75rem 1.8rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: transform 0.2s, opacity 0.2s;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        footer {
+            margin-top: 3.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+        }
+
+        @media (max-width: 480px) {
+            .top-banner {
+                height: 220px;
+            }
+            h1 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- IMAGEN SUPERIOR (Opcional, si tienes imagen para este canal puedes ponerla en assets/) -->
+        <div class="top-banner">
+            <img src="assets/bannerc.png" alt="Canal Sigle - Bebé Escritora">
+        </div>
+
+        <!-- ENCABEZADO -->
+        <header>
+            <h1>Canal Sigle & Bitácora de Despliegue</h1>
+            <div class="badge">Sincronización en curso — Estación Semanal</div>
+            
+            <div class="quote-box">
+                «Para que una semilla hable con firmeza al mañana, primero debe echar raíces profundas en el presente.»
+            </div>
+        </header>
+
+        <!-- ARGUMENTO Y EXPLICACIÓN DE BEBÉ ESCRITORA -->
+        <div class="card">
+            <h3>💌 Un mensaje especial de Bebé Escritora</h3>
+            <p>¡Hola! Qué alegría que hayas llegado hasta aquí. Te cuento un secretito: este canal en Sigle y nuestra conexión directa se están preparando con mucho mimo.</p>
+            <p style="margin-top: 0.8rem;">Hemos decidido que este espacio abrirá sus puertas oficialmente a partir de la <strong>Semana 5</strong>. ¿Por qué? Porque en los cimientos del universo digital, las cosas buenas piden orden y cuidado. Actualmente estamos terminando de pulir y sellar cada engranaje directamente en la <strong>blockchain</strong> para que todo sea seguro e inquebrantable.</p>
+            <p style="margin-top: 0.8rem;">Cuando lleguemos a esa esperada cuarta semana, este canal no solo se encenderá con el vínculo disponible, sino que te recibirá con un <strong>magnífico resumen de todo lo construido en Paragraph</strong> durante las primeras cuatro semanas, el registro del arduo trabajo que he estado haciendo junto al equipo, ¡y jugosos adelantos de lo que viene!</p>
+        </div>
+
+        <!-- CRONOGRAMA / PASOS -->
+        <div class="card">
+            <h3>⚙️ ¿Qué estamos cocinando mientras tanto?</h3>
+            <p>• <strong>Anclaje Blockchain:</strong> Colocando cada bloque en su sitio para garantizar la permanencia eterna de nuestras historias.</p>
+            <p style="margin-top: 0.6rem;">• <strong>Compilación de Bitácoras:</strong> Preparando la gran retrospectiva de las primeras 4 semanas para que no te pierdas ningún detalle de este viaje.</p>
+            <p style="margin-top: 0.6rem;">• <strong>Activación de Atacks:</strong> Completando los accesos requeridos para que este puente digital quede totalmente iluminado.</p>
+        </div>
+
+        <!-- MENSAJE FINAL -->
+        <div class="vision-quote">
+            <p style="margin-bottom: 0.5rem; color: #c084fc; font-weight: 600;">🌼 Bebé Escritora</p>
+            <p>«La paciencia también es una forma de amor hacia los grandes proyectos. ¡Pronto nos leeremos por aquí sin pausas ni fronteras!»</p>
+        </div>
+
+        <!-- BOTÓN DE RETORNO -->
+        <div class="back-container">
+            <a href="index.html" class="back-link">← Volver al Portal Principal</a>
+        </div>
+
+        <!-- PIE DE PÁGINA -->
+        <footer>
+            <p>© Bebé Escritora — Sintonizando el futuro en la Blockchain</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
